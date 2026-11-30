@@ -64,10 +64,10 @@ html, body { width: 100%; min-width: 320px; height: 100%; margin: 0; }
 .action-tile:active:not(:disabled) { transform: scale(.97); }
 .action-tile:disabled { opacity: .45; cursor: not-allowed; }
 .action-tile.primary {
-  background: linear-gradient(160deg, var(--gold, #FFB03B) 0%, var(--primary, #C42F3B) 100%);
-  color: #fff; border-color: transparent;
+  background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--text-on-primary); border-color: transparent;
 }
-.action-tile.primary:hover:not(:disabled) { filter: brightness(1.05); background: linear-gradient(160deg, var(--gold, #FFB03B) 0%, var(--primary, #C42F3B) 100%); }
+.action-tile.primary:hover:not(:disabled) { filter: brightness(1.05); background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%); }
 .action-tile-icon { font-size: 16px; line-height: 1; }
 .action-tile-label {
   font-size: 10px; font-weight: 600; line-height: 1.2; width: 100%;
@@ -132,7 +132,7 @@ html, body { width: 100%; min-width: 320px; height: 100%; margin: 0; }
 }
 .vault-row-name { font-size: 12.5px; font-weight: 600; }
 .vault-row-meta { font-size: 11px; color: var(--text-muted); }
-.vault-add-btn { border: none; background: var(--primary); color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.vault-add-btn { border: none; background: var(--primary); color: var(--text-on-primary); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 .vault-add-btn.added { background: var(--success); }
 .vault-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -164,7 +164,7 @@ html, body { width: 100%; min-width: 320px; height: 100%; margin: 0; }
   padding: 9px 16px; border-radius: 999px; box-shadow: var(--shadow-lg); animation: toast-in 0.2s ease-out;
   max-width: 340px; text-align: center;
 }
-.toast.success { background: var(--success); color: #fff; }
-.toast.error { background: var(--danger); color: #fff; }
-.toast.warn { background: var(--warn); color: #fff; }
+.toast.success { background: var(--success); color: var(--text-on-primary); }
+.toast.error { background: var(--danger); color: var(--text-on-primary); }
+.toast.warn { background: var(--warn); color: var(--text-on-primary); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

@@ -2,6 +2,7 @@
    Warm marigold/vermillion palette, light & dark aware. */
 
 :root {
+  color-scheme: light;
   --bg: #fdf8f2;
   --surface: #ffffff;
   --surface-alt: #fff3e6;
@@ -10,19 +11,19 @@
   --border-strong: #e3c9a3;
   --text: #2b1b12;
   --text-secondary: #6b5a4d;
-  --text-muted: #9c8975;
+  --text-muted: #7a6553;
   --text-on-primary: #ffffff;
 
-  --primary: #e2572f;
-  --primary-dark: #c0421f;
+  --primary: #c94a22;
+  --primary-dark: #a8381a;
   --primary-light: #ffe4d1;
   --gold: #d89a2a;
 
-  --success: #1e9e5c;
+  --success: #15803d;
   --success-bg: #e5f7ee;
-  --danger: #dc2626;
+  --danger: #b91c1c;
   --danger-bg: #fdecec;
-  --warn: #d97706;
+  --warn: #b45309;
   --warn-bg: #fef3e0;
 
   --radius-sm: 8px;
@@ -37,6 +38,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #1c140f;
     --surface: #241a14;
     --surface-alt: #2c2018;
@@ -45,8 +47,8 @@
     --border-strong: #4c3627;
     --text: #f5e9dd;
     --text-secondary: #c9b6a4;
-    --text-muted: #8f7b6a;
-    --text-on-primary: #ffffff;
+    --text-muted: #a8937f;
+    --text-on-primary: #1c140f;
 
     --primary: #ff7a45;
     --primary-dark: #ff9563;
@@ -67,6 +69,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #1c140f;
   --surface: #241a14;
   --surface-alt: #2c2018;
@@ -75,8 +78,8 @@
   --border-strong: #4c3627;
   --text: #f5e9dd;
   --text-secondary: #c9b6a4;
-  --text-muted: #8f7b6a;
-  --text-on-primary: #ffffff;
+  --text-muted: #a8937f;
+  --text-on-primary: #1c140f;
 
   --primary: #ff7a45;
   --primary-dark: #ff9563;
@@ -96,6 +99,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Class rules that set display (e.g. .icon-btn) would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
@@ -110,7 +115,9 @@ p { margin: 0 0 8px; }
 a { color: var(--primary-dark); }
 :root[data-theme="dark"] a, @media (prefers-color-scheme: dark) { }
 a { }
-button { font-family: inherit; }
+/* Form controls don't inherit text colour by default, so an unstyled button or
+   input stayed browser-black on the dark theme's dark surfaces. */
+button, input, select, textarea { font-family: inherit; color: inherit; }
 
 /* ---- form primitives, shared by every seva/pilgrim/srivani form ---- */
 .form-row { display: flex; gap: 10px; }
@@ -202,7 +209,7 @@ details.pilgrim-contact-details > .form-group { margin-top: 10px; }
 }
 .btn-primary, .btn-fill-all, .btn-fill-member {
   background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
+  color: var(--text-on-primary);
   box-shadow: var(--shadow-sm);
 }
 .btn-primary:hover, .btn-fill-all:hover, .btn-fill-member:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
@@ -261,7 +268,7 @@ details.pilgrim-contact-details > .form-group { margin-top: 10px; }
 .privacy-badge {
   flex-shrink: 0;
   background: var(--success);
-  color: #fff;
+  color: var(--text-on-primary);
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.06em;

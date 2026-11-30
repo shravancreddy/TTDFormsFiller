@@ -219,7 +219,7 @@
       if (existing) existing.remove();
       announce(message);
       if (uiPrefs.toastMode === "hidden") return;
-      const color = kind === "error" ? "#DC2626" : kind === "warn" ? "#D97706" : "#1E9E5C";
+      const color = kind === "error" ? "#B91C1C" : kind === "warn" ? "#B45309" : "#15803D";
       const node = document.createElement("div");
       node.id = PAGE_TOAST_ID;
       node.setAttribute("role", "status");
@@ -236,7 +236,7 @@
       close.textContent = "✕";
       close.setAttribute("aria-label", "Close message");
       close.style.cssText =
-        "flex:none;border:0;background:rgba(255,255,255,.22);color:#fff;width:22px;height:22px;border-radius:50%;font:700 12px/1 system-ui,sans-serif;cursor:pointer;padding:0;";
+        "flex:none;border:0;background:rgba(0,0,0,.2);color:#fff;width:22px;height:22px;border-radius:50%;font:700 12px/1 system-ui,sans-serif;cursor:pointer;padding:0;";
       close.addEventListener("pointerdown", (e) => e.stopPropagation());
       close.addEventListener("click", () => node.remove());
       node.appendChild(text);
@@ -2807,7 +2807,7 @@
           position: absolute;
           right: -3px;
           bottom: -3px;
-          background: #1E9E5C;
+          background: #15803D;
           color: #fff;
           font-size: 9px;
           font-weight: 800;
@@ -2836,7 +2836,7 @@
           height: 22px;
           border-radius: 50%;
           border: 1px solid rgba(255,255,255,.55);
-          background: #1E9E5C;
+          background: #15803D;
           color: #fff;
           font: 700 12px/1 system-ui, sans-serif;
           cursor: pointer;
