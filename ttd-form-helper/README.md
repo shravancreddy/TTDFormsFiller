@@ -345,7 +345,16 @@ Hard errors block the Fill; softer notes are shown but let you continue.
 
 ## Version history
 
-### 1.4.11 — current
+### 1.4.12 — current
+
+- **The 🔒 Lock button only shows when encryption is on.** It was meant to be
+  hidden otherwise, but the button's own style overrode `hidden`, so it showed
+  for everyone and did nothing useful. Anything marked hidden now stays hidden.
+- A how-to-use guide is now at the repository root (`README.md`): installing,
+  saving pilgrims and sets, filling each booking type, backup, encryption and
+  troubleshooting.
+
+### 1.4.11
 
 - **Readable in dark mode.** Set names and unselected member chips in Settings →
   Pilgrim Sets showed as near-black text on the dark background: buttons and
