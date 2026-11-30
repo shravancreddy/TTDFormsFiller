@@ -345,7 +345,29 @@ Hard errors block the Fill; softer notes are shown but let you continue.
 
 ## Version history
 
-### 1.4.10 — current
+### 1.4.11 — current
+
+- **Readable in dark mode.** Set names and unselected member chips in Settings →
+  Pilgrim Sets showed as near-black text on the dark background: buttons and
+  text boxes did not pick up the theme's text colour. Every button and input
+  now does, and the browser's own controls (checkboxes, dropdowns, scrollbars)
+  follow the dark theme too.
+- **Stronger contrast.** Muted text, success / warning / error colours and the
+  orange buttons were below the WCAG AA 4.5:1 text minimum in places (as low as
+  2.14:1). Text now meets it, in light and dark, on each Settings screen, each
+  panel tab, the vault picker, the edit form, the unlock screen, the Settings
+  messages and the on-page ⚡ button, menu and fill message. Filled orange and
+  green buttons, badges and messages use dark text in dark mode, where white on
+  bright orange was hard to read. Visible changes: the light theme's orange is a
+  little deeper, the panel's "Fill all" tile uses the same orange as the other
+  buttons instead of a gold blend, and the on-page messages' green, amber and red
+  are darker.
+- **Toggling a member no longer jumps to the top.** Each change repainted the
+  whole Pilgrim Sets screen, and while it reloaded the page collapsed and the
+  scroll position was lost. A repaint of the same screen now keeps your place.
+- The "Create a set" button no longer wraps onto three lines.
+
+### 1.4.10
 
 - **Copy and paste work on the TTD site itself.** 1.4.9 tidied a paste once it
   happened, but TTD's pages often stop it earlier: they swallow Ctrl+V (and

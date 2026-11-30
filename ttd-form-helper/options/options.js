@@ -130,15 +130,25 @@ function renderNav() {
 }
 
 async function switchScreen(id) {
+  // A repaint of the same screen (e.g. after a storage change) keeps the scroll
+  // position; the renderers await storage, so the emptied page would otherwise
+  // collapse and land the user back at the top.
+  const keepScroll = id === activeScreen ? window.scrollY : 0;
   activeScreen = id;
   renderNav();
   const main = document.getElementById("opt-main");
+  main.style.minHeight = main.offsetHeight + "px";
   main.innerHTML = "";
   const renderers = {
     vault: renderVaultScreen, sets: renderSetsScreen, tabs: renderTabsScreen,
     backup: renderBackupScreen, security: renderSecurityScreen, about: renderAboutScreen,
   };
-  await renderers[id](main);
+  try {
+    await renderers[id](main);
+  } finally {
+    main.style.minHeight = "";
+    window.scrollTo(0, keepScroll);
+  }
 }
 
 // ---------------------------------------------------------------- Vault ----
@@ -364,7 +374,7 @@ async function renderSetsScreen(main) {
   createForm.className = "form-row";
   createForm.innerHTML = `
     <div class="form-group" style="flex:1;"><input name="name" placeholder="${t("opt_sets_name_placeholder")}" required /></div>
-    <div class="form-group" style="flex:0;"><button type="submit" class="btn-primary">${t("opt_sets_create")}</button></div>
+    <div class="form-group" style="flex:0 0 auto;"><button type="submit" class="btn-primary" style="white-space:nowrap;">${t("opt_sets_create")}</button></div>
   `;
   createForm.addEventListener("submit", async (e) => {
     e.preventDefault();
